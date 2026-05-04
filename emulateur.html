@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Émulateur 6502 — Apprendre l'Assembleur</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Applique le thème avant le rendu pour éviter le flash
+        const t = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+    </script>
+</head>
+<body>
+    <div class="container">
+
+        <div class="left-panel">
+            <div class="panel editor-panel">
+                <h2>Code Assembleur 6502</h2>
+                <div class="editor-wrap">
+                    <div class="line-numbers" id="lineNumbers"></div>
+                    <div class="editor-area">
+                        <div class="line-marker" id="lineMarker"></div>
+                        <textarea id="codeEditor" class="code-ta" spellcheck="false"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="toolbar">
+                <button class="btn run"   onclick="assembleAndRun()">▶ Run</button>
+                <button class="btn step"  onclick="stepExecution()">⏭ Step</button>
+                <button class="btn reset" onclick="resetEmulator()">↺ Reset</button>
+                <button class="btn ex"    onclick="loadExample()">Exemple</button>
+                <div class="theme-switcher">
+                    <button class="theme-btn" data-theme="dark"  onclick="setTheme('dark')"  title="Sombre">◐</button>
+                    <button class="theme-btn" data-theme="light" onclick="setTheme('light')" title="Clair">○</button>
+                    <button class="theme-btn" data-theme="retro" onclick="setTheme('retro')" title="Rétro">█</button>
+                </div>
+            </div>
+            <div id="error" class="error"></div>
+        </div>
+
+        <div class="right-panel">
+
+            <div class="panel">
+                <h2>Registres</h2>
+                <div class="regs">
+                    <div class="reg"><span class="rn">A</span><span class="rh" id="regA">$00</span><span class="rd" id="regAdec">0</span></div>
+                    <div class="reg"><span class="rn">X</span><span class="rh" id="regX">$00</span><span class="rd" id="regXdec">0</span></div>
+                    <div class="reg"><span class="rn">Y</span><span class="rh" id="regY">$00</span><span class="rd" id="regYdec">0</span></div>
+                    <div class="reg"><span class="rn">SP</span><span class="rh" id="regSP">$FF</span><span class="rd" id="regSPdec">255</span></div>
+                    <div class="reg pc"><span class="rn">PC</span><span class="rh" id="regPC">$0600</span><span class="rd" id="regPCdec">1536</span></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Flags (Registre P)</h2>
+                <div class="flags">
+                    <div class="fc"><div class="fn">N</div><div class="fb" id="flagN">0</div><div class="fl">Neg</div></div>
+                    <div class="fc"><div class="fn">V</div><div class="fb" id="flagV">0</div><div class="fl">Over</div></div>
+                    <div class="fc"><div class="fn">-</div><div class="fb unused">1</div><div class="fl"></div></div>
+                    <div class="fc"><div class="fn">B</div><div class="fb" id="flagB">0</div><div class="fl">Break</div></div>
+                    <div class="fc"><div class="fn">D</div><div class="fb" id="flagD">0</div><div class="fl">Dec</div></div>
+                    <div class="fc"><div class="fn">I</div><div class="fb" id="flagI">0</div><div class="fl">IRQ</div></div>
+                    <div class="fc"><div class="fn">Z</div><div class="fb" id="flagZ">0</div><div class="fl">Zero</div></div>
+                    <div class="fc"><div class="fn">C</div><div class="fb" id="flagC">0</div><div class="fl">Carry</div></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>État</h2>
+                <div class="state">
+                    <span class="sl">Statut:</span>      <span class="sv" id="status">Arrêté</span>
+                    <span class="sl">Ligne:</span>        <span class="sv" id="currentLine">-</span>
+                    <span class="sl">Instructions:</span> <span class="sv" id="instrCount">0</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Mémoire</h2>
+                <div class="memview" id="memView"></div>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
